@@ -40,7 +40,7 @@ MHR is a modern, mobile-first HR management system built on top of [Frappe Frame
 
 - **Frontend:** React 19, TypeScript, Tailwind CSS, Vite 6
 - **Backend:** [Frappe Framework](https://frappeframework.com) via `frappe-react-sdk`
-- **AI:** Google Gemini (`@google/genai`)
+- **AI:** Groq (`groq-sdk`, llama-3.3-70b-versatile)
 - **PWA:** `vite-plugin-pwa` + Workbox
 - **Target Backend:** `https://midnightsun.in`
 
@@ -83,12 +83,12 @@ npm run preview
 
 | Variable | Description |
 |---|---|
-| `GEMINI_API_KEY` | Google Gemini API key for AI assistant |
+| `GROQ_API_KEY` | Groq API key for AI assistant |
 
 Create `.env.local` in the project root:
 
 ```env
-GEMINI_API_KEY=your_api_key_here
+GROQ_API_KEY=your_api_key_here
 ```
 
 > **Note:** `.env.local` is git-ignored. Never commit API keys.

@@ -1,6 +1,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { GoogleGenAI } from "@google/genai";
+import Groq from 'groq-sdk';
 import { ChatMessage } from '../types';
 
 const AiAssistant: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
@@ -29,16 +29,19 @@ const AiAssistant: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpe
     setIsTyping(true);
 
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-      const response = await ai.models.generateContent({
-        model: 'gemini-3-flash-preview',
-        contents: userMessage,
-        config: {
-          systemInstruction: 'You are MHR AI, a helpful HR assistant for a modern HRMS app called MHR. You help employees with attendance, leave policies, and task management queries. Keep responses concise and friendly.',
-        }
+      const groq = new Groq({ apiKey: process.env.GROQ_API_KEY, dangerouslyAllowBrowser: true });
+      const response = await groq.chat.completions.create({
+        model: 'llama-3.3-70b-versatile',
+        messages: [
+          {
+            role: 'system',
+            content: 'You are MHR AI, a helpful HR assistant for a modern HRMS app called MHR. You help employees with attendance, leave policies, and task management queries. Keep responses concise and friendly.',
+          },
+          { role: 'user', content: userMessage },
+        ],
       });
 
-      const aiResponse = response.text || "I'm sorry, I couldn't process that. Please try again.";
+      const aiResponse = response.choices[0]?.message?.content || "I'm sorry, I couldn't process that. Please try again.";
       setMessages(prev => [...prev, { role: 'model', text: aiResponse }]);
     } catch (error) {
       console.error('AI Error:', error);
