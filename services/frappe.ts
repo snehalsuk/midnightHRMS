@@ -3,7 +3,7 @@
  * Handles communication with Frappe/ERPNext backend at midnightsun.in
  */
 
-const BASE_URL = import.meta.env.DEV ? "" : "https://midnightsun.in";
+const BASE_URL = "";
 
 export const frappeService = {
   async login(usr: string, pwd: string) {

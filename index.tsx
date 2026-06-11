@@ -10,21 +10,13 @@ if (!rootElement) {
   throw new Error("Could not find root element to mount to");
 }
 
-const getSiteUrl = () => {
-  // In development, we use the proxy (empty string or /)
-  // In production, we use the actual URL
-  if (import.meta.env.DEV) {
-    return "";
-  }
-  return "https://midnightsun.in";
-};
-
 const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
     <FrappeProvider
-      url={getSiteUrl()}
-      socketPort={import.meta.env.DEV ? 3000 : undefined}
+      url=""
+      socketPort={import.meta.env.DEV ? "3000" : undefined}
+      enableSocket={import.meta.env.DEV}
     >
       <ModuleProvider>
         <ThemeProvider>
